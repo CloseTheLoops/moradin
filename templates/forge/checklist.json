@@ -1,0 +1,14 @@
+{
+  "slices": [
+    {
+      "id": "s1",
+      "name": "<one feature working end-to-end>",
+      "sources": "plan.md §<sections> · decisions #<ids> · lessons [[<name>]]",
+      "check": "<shell command that exits 0 only when the slice works, e.g. python -m pytest tests/test_s1.py -q>",
+      "expect": "<what good output looks like, in plain words>",
+      "you": ["<operator-only step, as a plain walkthrough; the agent verifies it before continuing>"],
+      "passes": false,
+      "evidence": null
+    }
+  ]
+}

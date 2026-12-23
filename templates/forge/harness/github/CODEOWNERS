@@ -1,0 +1,8 @@
+# .github/CODEOWNERS: files that decide what passes; a change to them needs the owner's review.
+# Only enforced once the default branch requires code-owner review. GitHub won't let you approve
+# your own PR, so on a one-person repo require only the `check` job instead (see the build skill).
+/.github/             @OWNER
+/.claude/             @OWNER
+/scripts/check.sh     @OWNER
+/tests/acceptance/    @OWNER
+/REVIEW.md            @OWNER

@@ -1,0 +1,3 @@
+# Production: paths and hosts the agent must never touch (the Moradin hook blocks them).
+# One per line: a file path (data/prod.db), a glob (backups/*.sqlite) or a host (api.mainnet.example.com).
+# Only the operator edits this file. Add a line the moment production exists.

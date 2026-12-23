@@ -1,0 +1,10 @@
+# .github/workflows/check.yml — the same checks on every PR, however the session that made it was set up.
+# Require the job "check" by name in the default branch's rules. No job-level `if:`: a skipped job counts as passed.
+name: check
+on: [pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/check.sh

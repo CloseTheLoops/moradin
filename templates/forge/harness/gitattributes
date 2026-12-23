@@ -1,0 +1,2 @@
+# Shell scripts keep LF endings, or bash fails on Windows checkouts ($'\r': command not found)
+*.sh text eol=lf

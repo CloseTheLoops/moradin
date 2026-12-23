@@ -8,7 +8,7 @@
 
 > **A guided pipeline from "I have an idea" to "I shipped a product" — with the expert judgment encoded in the process, and a memory that makes every project better than the last.**
 
-You open your AI coding agent (Claude Code, Cursor, Codex, Gemini, Hermes) in this directory, say what you want to build, and type `/moradin:forge`. The pipeline takes it from there.
+You open Claude Code in this directory, say what you want to build, and type `/moradin:forge`. The pipeline takes it from there. (Other agents that read `AGENTS.md`, such as Cursor or Codex, get the map and the skills as plain files; the slash commands and the hooks that enforce the rules need Claude Code.)
 
 ```mermaid
 flowchart LR
@@ -33,11 +33,11 @@ flowchart LR
 
 **You agree on the numbers before writing code.** The measure stage produces a Success Contract — one metric, a target, and a *kill line* — confirmed on a clickable page. A month later, the review stage actually reads it and says continue, pivot, or stop. A clean kill is the process working.
 
-**Research is verified, not vibed.** Every recommended tool passes 9 checks against live sources *today*: the package exists, the pricing page says what we claim, a real API call confirmed the data's shape, the free tier can't silently become a $100k bill.
+**Research is verified, not vibed.** Every recommended tool goes through an 8-point checklist against live sources *today*: the package exists, a real API call confirmed the data's shape, the pricing page says what we claim (and whether a hard spend cap exists), maintenance, adoption, lock-in, and anything unverifiable is labelled, not dropped.
 
-**Decisions are clicked, then locked.** Three options per decision with a recommended default, exported from a page. Each choice becomes a record with the why-nots and an event trigger for revisiting. Accepted decisions are never re-argued — only superseded.
+**Decisions are clicked, then locked.** Two or three options per decision with a recommended default, exported from a page. Each choice becomes a record with the why-nots and an event trigger for revisiting. Accepted decisions are never re-argued — only superseded.
 
-**Builds are checked, closes are evidence-based.** Vertical slices, each proven by a check that actually runs. The close stage sweeps what really sinks vibe-coded products: secrets in git history, endpoints open to logged-out strangers, backups nobody ever restored, bills nobody capped.
+**Builds are checked, closes are evidence-based.** Each project gets a check kit before any code: acceptance tests written first, one check script, a Stop hook that won't let the agent finish with checks failing, and deny rules for destructive commands. Then vertical slices, each proven by a check that actually runs, built solo, with a reviewer, or by an agent team whose size is measured from your machine (`scripts/capacity.py`), never a fixed number. The close stage sweeps what really sinks vibe-coded products: secrets in git history, endpoints open to logged-out strangers, backups nobody ever restored, bills nobody capped.
 
 ## Quickstart
 
@@ -64,7 +64,7 @@ Projects are built in **sibling folders** (`~/Documents/my-app`, next to Moradin
 
 ## The memory layer
 
-Under `memory/`: **principles · patterns · references · lessons · preferences**. The pipeline consults it going in (research cites dated tool references; calibration pre-fills from your preferences) and feeds it coming out (every close writes lessons from real incidents). Maintenance verbs: `capture`, `recall`, `audit`, `stats`, `retrospect`, `learn-from-sessions`. This layer is what makes *your* Moradin yours.
+Under `memory/`: **principles · patterns · references · lessons · preferences**. The pipeline consults it going in (research cites dated tool references; calibration pre-fills from your preferences) and feeds it coming out (every close writes lessons from real incidents). Maintenance verbs: `capture`, `recall`, `audit`, `stats`, `retrospect`, `learn-from-sessions`. It starts with a few seed lessons and patterns shipped with the framework; everything after that is learned from your own projects. This layer is what makes *your* Moradin yours.
 
 ## Documentation
 
@@ -85,10 +85,13 @@ moradin/
   skills/                 ← 17 skills: 8 pipeline, 7 maintenance, lessons + steering
   hooks/                  ← the rules that must never break, enforced by Claude Code
   tests/ · evals/         ← regression tests · with/without-Moradin measurements
-  memory/                 ← the five content types (yours; gitignored from the framework)
+  memory/                 ← the five content types (yours; only the seed files ship with the framework)
   templates/              ← .forge/ state + memory file scaffolds
   scripts/                ← stdlib-only Python (search, audit, budgets, checklist, inheritance)
   docs/                   ← guides + the plan + its evidence
+  examples/               ← one example file per memory type
+  projects/               ← per-project session logs and summaries (yours)
+  plugins.md              ← recommended companion plugins
 ```
 
 ## Updating from upstream
